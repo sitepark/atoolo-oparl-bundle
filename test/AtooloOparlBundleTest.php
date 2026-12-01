@@ -43,6 +43,18 @@ class AtooloOparlBundleTest extends TestCase
         $this->assertEquals($expected, $sources);
     }
 
+    public function testReferenceResolverIsResetAfterEveryMessage(): void
+    {
+        $container = new ContainerBuilder();
+        (new AtooloOparlBundle())->build($container);
+
+        $this->assertSame(
+            [['method' => 'reset']],
+            $container->getDefinition('atoolo_oparl.reference_resolver')
+                ->getTag('kernel.reset'),
+        );
+    }
+
     private function createContainer(): ContainerBuilder
     {
         $container = new ContainerBuilder();

@@ -69,6 +69,10 @@ services:
       - '@atoolo_oparl.caching_client'
       - '%atoolo_oparl.reference_resolver.max_memory_entries%'
       - '@logger'
+    # forget the objects kept in memory after every message of the
+    # long running worker, the cache pool keeps them for the TTL
+    tags:
+      - { name: 'kernel.reset', method: 'reset' }
 
   Atoolo\Oparl\Service\OparlReferenceResolver:
     alias: atoolo_oparl.reference_resolver
