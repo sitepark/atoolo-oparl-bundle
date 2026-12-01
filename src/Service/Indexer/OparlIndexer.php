@@ -139,9 +139,10 @@ class OparlIndexer extends AbstractIndexer
         $this->limitIncreaser?->increase();
 
         try {
-            // loaded on every run, the indexer lives as long as the worker
+            // loaded on every run, the indexer lives as long as the worker;
+            // by id like enabled(), which is the source for OParl indexers
             $parameter = OparlIndexerParameter::fromConfiguration(
-                $this->configLoader->load($this->source),
+                $this->configLoader->load($this->id),
             );
             $state = $this->stateStore->load($this->getKey());
             $fullRun = $state->isFullRunDue(
