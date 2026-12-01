@@ -124,6 +124,25 @@ class InMemoryIndexService implements IndexService, OparlDocumentRemover
         }
     }
 
+    public function deleteByIdListExcludingProcessId(
+        ResourceLanguage $lang,
+        string $source,
+        array $idList,
+        string $processId,
+    ): void {
+        $this->calls[] = 'deleteByIdListExcludingProcessId:' . $source . ':' . count($idList);
+        foreach ($idList as $id) {
+            $document = $this->documents[$id] ?? null;
+            if (
+                $document !== null
+                && in_array($source, $document->sp_source ?? [], true)
+                && $document->crawl_process_id !== $processId
+            ) {
+                unset($this->documents[$id]);
+            }
+        }
+    }
+
     public function deleteByIdListForAllLanguages(
         string $source,
         array $idList,
