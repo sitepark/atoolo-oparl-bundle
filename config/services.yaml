@@ -248,14 +248,14 @@ services:
     tags:
       - { name: 'atoolo_index.indexer', priority: 10 }
 
-  atoolo_oparl.indexer.agendaItem.progress_state:
+  atoolo_oparl.indexer.agenda_item.progress_state:
     class: Atoolo\Index\Service\Indexer\IndexerProgressState
     arguments:
       - '@atoolo_index.index_name'
       - '@atoolo_index.indexer.status_store'
-      - 'oparl-agendaItem'
+      - 'oparl-agenda-item'
 
-  atoolo_oparl.indexer.agendaItem:
+  atoolo_oparl.indexer.agenda_item:
     class: Atoolo\Oparl\Service\Indexer\OparlIndexer
     arguments:
       - !php/enum Atoolo\Oparl\Service\Indexer\OparlType::AGENDA_ITEM
@@ -265,11 +265,11 @@ services:
       - '@atoolo_oparl.indexer.document_remover'
       - '@atoolo_oparl.indexer.object_filter'
       - '@atoolo_oparl.indexer.state_store'
-      - '@atoolo_oparl.indexer.agendaItem.progress_state'
+      - '@atoolo_oparl.indexer.agenda_item.progress_state'
       - '@atoolo_index.indexer.aborter'
       - '@atoolo_index.indexer.configuration_loader'
       - '@atoolo_index.index_name'
-      - 'oparl-agendaItem'
+      - 'oparl-agenda-item'
       - '@atoolo_index.indexer.php_limit_increaser'
       - '@logger'
       - '@?lock.factory'

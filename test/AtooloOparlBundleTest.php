@@ -36,11 +36,14 @@ class AtooloOparlBundleTest extends TestCase
             $sources[$indexer->getSource()] = $indexer->getOparlType();
         }
 
-        $expected = [];
-        foreach (OparlType::cases() as $type) {
-            $expected['oparl-' . $type->value] = $type;
-        }
-        $this->assertEquals($expected, $sources);
+        $this->assertEquals([
+            'oparl-meeting' => OparlType::MEETING,
+            'oparl-paper' => OparlType::PAPER,
+            'oparl-organization' => OparlType::ORGANIZATION,
+            'oparl-person' => OparlType::PERSON,
+            'oparl-agenda-item' => OparlType::AGENDA_ITEM,
+            'oparl-file' => OparlType::FILE,
+        ], $sources);
     }
 
     public function testReferenceResolverIsResetAfterEveryMessage(): void

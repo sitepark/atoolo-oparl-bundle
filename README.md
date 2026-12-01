@@ -36,7 +36,7 @@ Atoolo\Oparl\AtooloOparlBundle::class => ['all' => true],
 | `oparl-paper`        | Paper        | 1.0, 1.1      |
 | `oparl-organization` | Organization | 1.0, 1.1      |
 | `oparl-person`       | Person       | 1.0, 1.1      |
-| `oparl-agendaItem`   | AgendaItem   | 1.1           |
+| `oparl-agenda-item`  | AgendaItem   | 1.1           |
 | `oparl-file`         | File         | 1.1           |
 
 Each indexer has its own status, schedule and cleanup. An indexer is only
