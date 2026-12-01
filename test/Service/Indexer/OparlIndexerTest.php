@@ -598,24 +598,14 @@ class OparlIndexerTest extends TestCase
         $this->assertSame([], $this->server->requests);
     }
 
-    public function testRemove(): void
+    public function testRemoveIgnoresResourceIds(): void
     {
         $id = self::SYSTEM . '/meeting/1';
         $this->index->documents[$id] = self::document($id, 'process');
 
-        $this->createIndexer()->remove([$id]);
+        $this->createIndexer()->remove(['1234', $id]);
 
-        $this->assertSame([], $this->index->documents);
-        $this->assertSame(
-            ['remove:oparl-meeting:1', 'commitForAllLanguages'],
-            $this->index->calls,
-        );
-    }
-
-    public function testRemoveNothing(): void
-    {
-        $this->createIndexer()->remove([]);
-
+        $this->assertArrayHasKey($id, $this->index->documents);
         $this->assertSame([], $this->index->calls);
     }
 

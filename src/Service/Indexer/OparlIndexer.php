@@ -96,16 +96,16 @@ class OparlIndexer extends AbstractIndexer
     }
 
     /**
-     * @param string[] $idList OParl ids (URLs)
+     * Does nothing.
+     *
+     * The index bundle calls this on every indexer when resources are
+     * removed in the CMS, with the ids of those resources. OParl documents
+     * do not belong to any resource, so none of them is affected; they are
+     * only removed by the runs of the indexer.
+     *
+     * @param string[] $idList ids of CMS resources
      */
-    public function remove(array $idList): void
-    {
-        if ($idList === []) {
-            return;
-        }
-        $this->documentRemover->remove($this->source, $idList);
-        $this->indexService->commitForAllLanguages();
-    }
+    public function remove(array $idList): void {}
 
     public function index(): IndexerStatus
     {
