@@ -124,6 +124,14 @@ Only a run that completed and whose updates all succeeded is remembered;
 after an error, a failed update or an abortion the next run starts over from
 the same point, and a full run deletes nothing then.
 
+A single object that cannot be mapped - an enricher throws an exception - is
+logged as an error and left out, the run goes on. It does not count as a
+failed update, so that one broken object does not hold up all the others:
+a delta run is remembered nevertheless and does not fetch the object again,
+and the cleanup of a full run deletes its previous document. Once the cause
+is fixed, the object comes back with the next run that fetches it - the next
+full run at the latest.
+
 ## Filtering
 
 Which objects are indexed is decided by the service

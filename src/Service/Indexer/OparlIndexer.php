@@ -319,6 +319,12 @@ class OparlIndexer extends AbstractIndexer
         return [$successCount, $deletedIds, $complete];
     }
 
+    /**
+     * Maps the object and adds its document to the update. An object that
+     * cannot be mapped is reported as an error and left out; it does not
+     * make the run incomplete, so that one broken object does not hold up
+     * the delta runs of all the others.
+     */
     private function addDocument(
         IndexUpdater $updater,
         OparlObjectV1 $object,
