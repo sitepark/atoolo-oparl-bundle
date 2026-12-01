@@ -13,6 +13,8 @@ use Symfony\Component\DependencyInjection\Definition;
 /**
  * Creates the cache pool `atoolo_oparl.cache` as a plain filesystem cache
  * if no framework bundle registered it.
+ *
+ * @internal
  */
 class DefaultCachePoolPass implements CompilerPassInterface
 {

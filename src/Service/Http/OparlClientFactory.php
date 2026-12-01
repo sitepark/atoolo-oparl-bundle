@@ -17,6 +17,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * Creates the {@see OparlClient} instances of the bundle on top of a Symfony
  * HTTP client. Timeouts, proxy and TLS settings belong to that HTTP client;
  * the factory only adds retries and, for the resolving client, the cache.
+ *
+ * @internal
  */
 final class OparlClientFactory
 {

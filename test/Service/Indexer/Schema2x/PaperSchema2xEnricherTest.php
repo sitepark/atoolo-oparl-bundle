@@ -87,6 +87,32 @@ class PaperSchema2xEnricherTest extends EnricherTestCase
         );
     }
 
+    public function testWebPageWinsOverMainFile(): void
+    {
+        $doc = self::documentLinkingToWebPage();
+
+        (new PaperSchema2xEnricher())->enrichDocument(
+            new OparlPaper(
+                id: 'https://ris.test/oparl/paper/1',
+                web: 'https://ris.test/vo0050.php?id=1',
+                mainFile: new OparlFile(
+                    mimeType: 'application/pdf',
+                    accessUrl: 'https://ris.test/files/1.pdf',
+                ),
+            ),
+            self::parameter(),
+            $doc,
+            'p',
+        );
+
+        $this->assertSame('https://ris.test/vo0050.php?id=1', $doc->url);
+        $this->assertSame('text/html; charset=UTF-8', $doc->contenttype);
+        $this->assertSame(
+            'https://ris.test/files/1.pdf',
+            $doc->getFields()['sp_meta_string_oparl_main_file_url'],
+        );
+    }
+
     public function testWithoutMainFileKeepsWebPage(): void
     {
         $doc = self::documentLinkingToWebPage();

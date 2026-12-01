@@ -28,6 +28,18 @@ Atoolo\Index\AtooloIndexBundle::class => ['all' => true],
 Atoolo\Oparl\AtooloOparlBundle::class => ['all' => true],
 ```
 
+## Public API
+
+The bundle follows semantic versioning for what a project builds on:
+
+- the interfaces `OparlDocumentEnricher`, `OparlObjectFilter` and
+  `OparlDocumentRemover`, the `OparlReferenceResolver` and the
+  `OparlIndexerParameter` handed to them, and the helpers of `Schema2xFields`
+- the sources, the configuration keys, the fields written to the index
+- the service ids, tags and parameters named in this document
+
+Classes marked `@internal` are none of it and may change in any release.
+
 ## Indexers
 
 | Source               | OParl type   | OParl version |
@@ -36,7 +48,7 @@ Atoolo\Oparl\AtooloOparlBundle::class => ['all' => true],
 | `oparl-paper`        | Paper        | 1.0, 1.1      |
 | `oparl-organization` | Organization | 1.0, 1.1      |
 | `oparl-person`       | Person       | 1.0, 1.1      |
-| `oparl-agendaItem`   | AgendaItem   | 1.1           |
+| `oparl-agenda-item`  | AgendaItem   | 1.1           |
 | `oparl-file`         | File         | 1.1           |
 
 Each indexer has its own status, schedule and cleanup. An indexer is only
@@ -111,6 +123,14 @@ A full run is done if the last one is older than `fullSyncInterval` hours.
 Only a run that completed and whose updates all succeeded is remembered;
 after an error, a failed update or an abortion the next run starts over from
 the same point, and a full run deletes nothing then.
+
+A single object that cannot be mapped - an enricher throws an exception - is
+logged as an error and left out, the run goes on. It does not count as a
+failed update, so that one broken object does not hold up all the others:
+a delta run is remembered nevertheless and does not fetch the object again,
+and the cleanup of a full run deletes its previous document. Once the cause
+is fixed, the object comes back with the next run that fetches it - the next
+full run at the latest.
 
 ## Filtering
 

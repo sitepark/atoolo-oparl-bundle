@@ -18,8 +18,11 @@ use SP\OparlClient\V1\Objects\OparlObjectV1;
  * A reference loaded through {@see OparlReference::get()} always costs a
  * request. The resolver instead loads through a client whose responses are
  * cached (see {@see Http\CachingPsr18Client}) and additionally keeps the
- * objects of the current process in memory, so that an organization
- * referenced by hundreds of meetings is fetched once.
+ * objects of the current run in memory, so that an organization
+ * referenced by hundreds of meetings is fetched once. The memory is emptied
+ * by {@see reset()}, which the service container calls after every message
+ * of the worker; it must not outlive the run, or the objects in it would
+ * never expire.
  *
  * A reference that cannot be resolved is logged and yields `null`; a single
  * broken reference must not fail the document.

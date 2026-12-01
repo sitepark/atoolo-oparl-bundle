@@ -18,6 +18,8 @@ use Psr\Http\Message\StreamFactoryInterface;
  * Only meant for objects that are referenced over and over again during a
  * run, such as organizations and persons. The lists that are indexed must
  * never go through this client: a cached page would hide modifications.
+ *
+ * @internal
  */
 class CachingPsr18Client implements ClientInterface
 {

@@ -22,6 +22,8 @@ use SP\OparlClient\V1\Objects\OparlSystem;
  * list is fetched here; its pagination tells the indexer how many objects
  * to expect, the remaining pages are fetched lazily by
  * {@see OparlList::all()}.
+ *
+ * @internal
  */
 class OparlListFetcher
 {

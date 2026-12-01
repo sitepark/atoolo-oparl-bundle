@@ -11,6 +11,8 @@ use DateTimeImmutable;
  * Start times of the last successful run and of the last successful full
  * run of an indexer. Start times, not end times: an object modified while a
  * run was in progress must be fetched again by the next one.
+ *
+ * @internal
  */
 final class OparlIndexerState
 {

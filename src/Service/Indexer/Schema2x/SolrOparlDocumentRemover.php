@@ -10,6 +10,8 @@ use Solarium\Core\Query\Helper;
 
 /**
  * Deletes OParl documents from Solr by a query on their `id`.
+ *
+ * @internal
  */
 class SolrOparlDocumentRemover implements OparlDocumentRemover
 {

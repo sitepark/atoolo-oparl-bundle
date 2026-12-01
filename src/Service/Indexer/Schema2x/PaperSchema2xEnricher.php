@@ -12,8 +12,12 @@ use SP\OparlClient\V1\Objects\OparlObjectV1;
 use SP\OparlClient\V1\Objects\OparlPaper;
 
 /**
- * A paper links to its main file, if it has one; otherwise to its page in
- * the council information system, like every other object.
+ * A paper links to its page in the council information system, like every
+ * other object; the page shows the files of the paper as well. Only if the
+ * server provides no page, the paper links to its main file, which is
+ * of more use to a visitor than the object in the API. Linking the main file
+ * otherwise would also duplicate the document of that file, should the
+ * files be indexed as well.
  *
  * @implements OparlDocumentEnricher<IndexSchema2xDocument>
  */
@@ -32,7 +36,9 @@ class PaperSchema2xEnricher implements OparlDocumentEnricher
             return $doc;
         }
 
-        Schema2xFields::linkToFile($doc, $object->getMainFile());
+        if ($object->getWeb() === null) {
+            Schema2xFields::linkToFile($doc, $object->getMainFile());
+        }
         Schema2xFields::setTitle($doc, $object->getName());
         Schema2xFields::setDates($doc, $object->getDate());
         Schema2xFields::addContent(

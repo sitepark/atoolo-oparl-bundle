@@ -54,6 +54,8 @@ use Throwable;
  * The indexer is target agnostic: documents are created by the
  * {@see IndexService} of the target and filled by the enrichers of that
  * target.
+ *
+ * @internal
  */
 class OparlIndexer extends AbstractIndexer
 {
@@ -96,16 +98,16 @@ class OparlIndexer extends AbstractIndexer
     }
 
     /**
-     * @param string[] $idList OParl ids (URLs)
+     * Does nothing.
+     *
+     * The index bundle calls this on every indexer when resources are
+     * removed in the CMS, with the ids of those resources. OParl documents
+     * do not belong to any resource, so none of them is affected; they are
+     * only removed by the runs of the indexer.
+     *
+     * @param string[] $idList ids of CMS resources
      */
-    public function remove(array $idList): void
-    {
-        if ($idList === []) {
-            return;
-        }
-        $this->documentRemover->remove($this->source, $idList);
-        $this->indexService->commitForAllLanguages();
-    }
+    public function remove(array $idList): void {}
 
     public function index(): IndexerStatus
     {
@@ -137,9 +139,10 @@ class OparlIndexer extends AbstractIndexer
         $this->limitIncreaser?->increase();
 
         try {
-            // loaded on every run, the indexer lives as long as the worker
+            // loaded on every run, the indexer lives as long as the worker;
+            // by id like enabled(), which is the source for OParl indexers
             $parameter = OparlIndexerParameter::fromConfiguration(
-                $this->configLoader->load($this->source),
+                $this->configLoader->load($this->id),
             );
             $state = $this->stateStore->load($this->getKey());
             $fullRun = $state->isFullRunDue(
@@ -316,6 +319,12 @@ class OparlIndexer extends AbstractIndexer
         return [$successCount, $deletedIds, $complete];
     }
 
+    /**
+     * Maps the object and adds its document to the update. An object that
+     * cannot be mapped is reported as an error and left out; it does not
+     * make the run incomplete, so that one broken object does not hold up
+     * the delta runs of all the others.
+     */
     private function addDocument(
         IndexUpdater $updater,
         OparlObjectV1 $object,
