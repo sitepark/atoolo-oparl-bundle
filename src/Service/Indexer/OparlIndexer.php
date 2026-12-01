@@ -54,6 +54,8 @@ use Throwable;
  * The indexer is target agnostic: documents are created by the
  * {@see IndexService} of the target and filled by the enrichers of that
  * target.
+ *
+ * @internal
  */
 class OparlIndexer extends AbstractIndexer
 {

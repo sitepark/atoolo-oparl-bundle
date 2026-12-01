@@ -28,6 +28,18 @@ Atoolo\Index\AtooloIndexBundle::class => ['all' => true],
 Atoolo\Oparl\AtooloOparlBundle::class => ['all' => true],
 ```
 
+## Public API
+
+The bundle follows semantic versioning for what a project builds on:
+
+- the interfaces `OparlDocumentEnricher`, `OparlObjectFilter` and
+  `OparlDocumentRemover`, the `OparlReferenceResolver` and the
+  `OparlIndexerParameter` handed to them, and the helpers of `Schema2xFields`
+- the sources, the configuration keys, the fields written to the index
+- the service ids, tags and parameters named in this document
+
+Classes marked `@internal` are none of it and may change in any release.
+
 ## Indexers
 
 | Source               | OParl type   | OParl version |

@@ -14,6 +14,8 @@ use Psr\Cache\CacheItemPoolInterface;
  * whether the next run fetches everything or only what was modified since.
  *
  * Losing the state is harmless: the next run is a full run.
+ *
+ * @internal
  */
 class OparlIndexerStateStore
 {
